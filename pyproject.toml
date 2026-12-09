@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "dora-flowmeter"
+version = "0.1.0"
+description = "Zero-dependency per-event latency observability for DORA-style robotic dataflow nodes"
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "Apache-2.0" }
+authors = [{ name = "hft25" }]
+keywords = ["robotics", "dataflow", "observability", "latency", "p95"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: Apache Software License",
+    "Operating System :: OS Independent",
+]
+# 刻意不声明任何运行时依赖：这是本项目的核心卖点之一
+dependencies = []
+
+[project.optional-dependencies]
+dev = []
+
+[tool.setuptools]
+packages = ["flowmeter"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
